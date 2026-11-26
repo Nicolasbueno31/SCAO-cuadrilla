@@ -1,0 +1,17 @@
+NOVA SCAO v3.5 — VERSIÓN PARA REVISIÓN
+
+1. Capítulo 3: autorización de horas extras obligatoria cuando las horas extras calculadas superan cero.
+2. Capítulo 6: hasta tres fotos por jornada (cámara o archivo); miniaturas temporales y opción Quitar.
+3. Antes de guardar comprime las fotos a JPEG y las envía a un bucket PRIVADO de Supabase Storage.
+4. En el historial se pueden abrir las fotos mediante URLs temporales (120 segundos).
+5. La app no persiste archivos de foto en IndexedDB ni localStorage: solo metadatos bucket/path/nombre/tamaño en registros de la jornada.
+6. Se mantiene el borrado administrativo ya validado.
+
+IMPORTANTE ANTES DE PUBLICAR: ejecutar el SQL de NOVA_SCAO_v3_5_SUPABASE_STORAGE.sql en Supabase.
+Si no se crea el bucket, los intentos de guardar jornadas CON fotos fallarán, sin crear una jornada nueva.
+Las jornadas SIN fotos siguen como antes.
+
+PENDIENTE DE INTEGRACIÓN: actualizar n8n para adjuntar las fotos al correo y para eliminar los objetos de Storage al borrar administrativamente una jornada. El flujo actual sigue enviando el correo SIN fotos.
+No consideres estas dos automatizaciones activas hasta actualizar y probar n8n.
+
+PRUEBA RECOMENDADA: usar una jornada de prueba con una foto, comprobar Storage, Historial y Supabase, sin modificar la versión actualmente publicada hasta haber revisado el flujo.
