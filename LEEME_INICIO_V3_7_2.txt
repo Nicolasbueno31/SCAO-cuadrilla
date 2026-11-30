@@ -1,0 +1,13 @@
+NOVA SCAO v3.7.2 — Presentación desde primer renderizado
+
+Actualizar solamente el repositorio GitHub SCAO-cuadrilla con los archivos de este ZIP.
+Se conservan las fotos, la boleta de combustible, el certificado médico, la lógica de Supabase y la aplicación. No tocar el repositorio NOVA-App.
+
+CAMBIOS:
+- Pantalla de presentación protegida desde el primer CSS en el HEAD y el elemento HTML.
+- La interfaz queda oculta hasta que termine la animación; sin mostrar formularios o textos antes.
+- Actualizado el Service Worker para invalidar el caché anterior.
+
+No se modifica n8n; conservar la configuración probada por separado.
+
+IMPORTANTE: Si los caracteres se muestran antes de que cargue el HTML y son parte de la pantalla nativa de inicio de Android/iPhone, el sistema operativo controla esa pantalla. No se puede garantizar ocultarla desde el HTML. Se necesita captura para confirmarlo.
