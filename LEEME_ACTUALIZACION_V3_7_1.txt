@@ -1,0 +1,7 @@
+NOVA SCAO v3.7.1 — Ajuste visual de carga inicial.
+Se incorpora CSS crítico antes de la interfaz para ocultar contenido previo al splash NOVA/casco.
+Se renueva el caché PWA de GitHub Pages.
+Se mantienen las 3 fotos de jornada, boleta de combustible y certificado médico (opcional).
+El workflow n8n v3.7 de 0 a 5 adjuntos NO cambia respecto al paquete anterior.
+Precaución: el certificado médico es sensible. Revisar destinatarios y permisos del bucket antes de adjuntar datos reales.
+No despublicar n8n v3.6.3 sin probar la v3.7.

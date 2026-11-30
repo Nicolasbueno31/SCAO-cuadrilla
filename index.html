@@ -1,5 +1,13 @@
 <!doctype html>
 <html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#b91c1c"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>NOVA | Cuadrilla SCAO</title>
+<!-- Pantalla de arranque: oculta toda la interfaz hasta finalizar la presentación. -->
+<style id="scao-critical-startup">
+html{background:#a91922}
+body.loading{margin:0!important;min-height:100vh;background:#a91922!important;overflow:hidden!important}
+body.loading > :not(#splashOverlay){visibility:hidden!important}
+body.loading #splashOverlay{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;background:radial-gradient(ellipse at 50% 40%,#c9202d 0%,#b91c1c 44%,#851516 100%)!important;color:#fff!important;visibility:visible!important;opacity:1}
+body.loading #splashOverlay.fadeout{opacity:0!important;visibility:hidden!important}
+</style>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2937;background:#f3f4f6}*{box-sizing:border-box}body{margin:0}header{background:#b91c1c;color:white;padding:20px max(16px,calc((100vw - 1100px)/2));box-shadow:0 2px 8px #0002}header .brand-header{display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;gap:clamp(15px,4vw,36px);max-width:700px;margin:0 auto}.brand-logo{width:clamp(105px,26vw,180px);height:auto;display:block;object-fit:contain}.brand-scao{font-size:clamp(26px,5vw,40px);font-weight:750;letter-spacing:1px;line-height:1;color:#fff}.brand-subtitle{font-size:clamp(12px,2.1vw,16px);opacity:.95;max-width:720px}.brand-slogan{width:min(520px,92vw);height:auto;display:block}header small{opacity:.9;font-size:13px;letter-spacing:.2px}main{max-width:1100px;margin:auto;padding:16px 12px 60px}.tabs{display:flex;gap:7px;overflow:auto;margin:5px 0 18px}.tab{flex:1;min-width:max-content;border:1px solid #e5e7eb;background:white;color:#374151;padding:12px 14px;border-radius:12px;font-weight:700;cursor:pointer}.tab.active{background:#991b1b;color:white}.panel{display:none}.panel.active{display:block}.card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 12px #1118270c;margin-bottom:14px}h2{margin:0 0 15px;font-size:19px}h3{font-size:15px;margin:16px 0 9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;background:#fff;padding:12px;font:inherit;color:#111827;min-height:44px}textarea{min-height:74px;resize:vertical}.hint{font-size:12px;color:#6b7280}.muted{color:#6b7280;font-size:13px}.button{border:0;background:#b91c1c;color:white;border-radius:10px;padding:12px 16px;font-weight:700;font:inherit;cursor:pointer;min-height:44px}.button.secondary{background:#374151}.button.light{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}.button:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:13px;border-radius:12px;background:#f8fafc}.stat strong{display:block;font-size:23px;color:#991b1b}.stat span{font-size:12px;color:#475569}.status{padding:12px;border-radius:10px;background:#fff7ed;color:#92400e;border:1px solid #fed7aa;font-size:13px;margin:12px 0}.status.ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}.status.error{background:#fef2f2;color:#991b1b;border-color:#fecaca}.record{border:1px solid #e5e7eb;border-radius:12px;padding:13px;margin:10px 0}.record .heading{display:flex;justify-content:space-between;gap:12px;align-items:center}.record b{font-size:14px}.record small{color:#64748b}.tag{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:800;background:#fef3c7;color:#92400e}.tag.synced{background:#dcfce7;color:#166534}.tag.issue{background:#fee2e2;color:#991b1b}.record-actions{display:flex;gap:7px;margin-top:9px}.smallbtn{border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:7px 10px;cursor:pointer}.notice{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:12px;border-radius:10px;font-size:13px}.divider{border:0;border-top:1px solid #e5e7eb;margin:16px 0}.readonly{background:#f8fafc}footer{text-align:center;color:#64748b;font-size:11px;margin:24px}.checkrow{display:flex;gap:10px;align-items:center}.checkrow input{width:auto;min-height:unset}.danger{color:#991b1b}.space{display:flex;align-items:center;justify-content:space-between;gap:10px}.hidden{display:none!important}@media(min-width:780px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.desktop-two{grid-column:span 2}.desktop-three{grid-column:span 3}}@media(max-width:520px){.statgrid{grid-template-columns:repeat(2,1fr)}.card{padding:14px}.grid{gap:10px}header{padding:16px}header h1{font-size:22px}}
 
@@ -178,7 +186,7 @@ body.loading{overflow:hidden}
 <div id="authGateStatus" class="status" role="status">Comprobando sesión...</div>
 <div class="auth-access"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 29V19a13 13 0 0 1 26 0v10M22 7v15m4-15v15M8 29h32a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8Z"/></svg><div class="auth-access-copy"><strong>Acceso interno</strong>NOVA Construcciones</div></div>
 <svg class="auth-construction-scene" viewBox="0 0 480 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#ccd0d4"><path d="M0 85h480v5H0zm14-47h94v47H14zm8-8h6v55h-6zm39-9h7v64h-7zm39 12h7v52h-7zm-88 24h96v5H12zm0 15h96v5H12zM130 58h102v27H130zm10-9h7v36h-7zm74-13h7v49h-7zm-84 35h102v5H130zM280 68h87v17h-87zm11-10h6v27h-6zm61-6h6v33h-6zM390 62h90v23h-90z"/><path d="M385 29h5v56h-5zm-7-6h20l-10-11zM320 24h142v4H320zm69 4 5 18h-10zM320 24l70-11 72 11m-68-11 38 12m-77-1 35-11" stroke="#c3c8ce" stroke-width="2" fill="none"/><path d="M22 38h88m-87 18h86m22 2h100" stroke="#abb2ba" stroke-width="1.5"/></g></svg>
-<div class="auth-footer"><span>v3.1 · NOVA SCAO</span><span class="auth-footer-right"><svg viewBox="0 0 24 24"><path d="M13 1 4 13h7l-1 10 10-13h-7z"/></svg>Powered by Supabase</span></div>
+<div class="auth-footer"><span>v3.7 · NOVA SCAO</span><span class="auth-footer-right"><svg viewBox="0 0 24 24"><path d="M13 1 4 13h7l-1 10 10-13h-7z"/></svg>Powered by Supabase</span></div>
 </div></div></div><header><div class="brand-header"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKIAAABNCAYAAAAl4L9MAAAE3ElEQVR42u2dW27cIBSGzyRZSCNlF54XRuo+shGPIryPdidGqux1THbiPhQUQsED2NgHz/9Lo6aDzeXwcbjZw2maJoKgvfUEE0AAEYIAIgQQIQggQgARggAiBBAhCCBCABGCACIEECEIIEIAEYIy9bJROiLyOrXyvaG4ukB4b8WlViqTL28lyrRWfPtomqbSHzHFS2TeO0TkYZjSJWfilAvyJldIPyWe2Ph2+3DrmrsCcQ7a0zUZ97b6fsHUj1wyysOyLNxAbApA2KyQp55hBcrMsnUAcd3xZKmKqqUC2wUNSwDEbSpcLqioGipQHqxRsQSRZYtlVoHt0Wz8dNAKbw/cSOTBGhVrEBsGFXV0NQBx20nLnC5EdNL/jpV4khhvPzKycfUgdhvEb3YaVMHufI9uua+te+YMYu54LHaRV1F9ii3bNdIrspm0cH/ooWXaQPYCOWZcNyZ6RXhEZoNw7h4y1nP1ieXpACJUcvJW1dADIB5PqQA2ABEqPQmrZhmHE4hjguFq8jzNSlA1R25l3DxiS9ASjzUGJi7wiBleZnwAsJpCIOZ67QtAfAyvWBqkVA+IrrmA8fce10IHnjXXUsE5HkgA8npArKV7ztm9EAUhX3NmDxCh7MmEqrWAXEGsZfasABU8Yk3j2SajGwSIlY8TuXpSwbwMAiDWBcqY2WA6Wv8Ja3hEpuOvJeAJRvm8PhqIL8zzN2YsLcT+zk3rgNQmxJ+TzyahzA+nI3bNKR6q1WAt7QpjIW4yQQeIO6svDOJa3eaay01cumWhPxIgLuvSS2iLV1w5SDp5mUrPqo8K4h5bhOeDrR7Yv6V4Kd1IjgqiKmC4LqLb7ArHvyWIBsB2g+EOexCXGCD2JfPYrv5aOM0rI5sra4y+ySz+6Ava5xU8Y5fY7baZaXBSZwHZ6jFjDxCXz0JPGZU96q4p1VPlzKA5LWArDZ2ZoHSZdkjSaZomejCJmRmgWmFIcDRbbWKPRwQRYig89AABRAgCiBBAhCBXWx4Kac9UfUsBciZcWrM3ZcV3jUgjNEu2F27djX1fvFcnP/b9bhq+QyXlTLj0fDdnMxMWsoevzHP53X/5aKND/8zhiIN1OKNIDLcPWJTOYYvm/9I6KFE4B0IOTjrCOXhycA6OpEBalJn/e+Ep1w8R9nDjEJ4waYXveijkFh7ReAJ7d2LyrFXZ4YPV4o06Ch9qeJlp2UrHLejfQm1ol+Rs5af3pH9vrc3Nf2x4bHzuDo95GHfuqZhzwB4tfe0hq0fqml2dPIa/J6WB813fa8NOFrS5DeZipUcJIIYAEJGAzKmn/19D7a2yhrbfJo/NlXPPqP/eFcgtJiu+AtpHz6Y+Ud0G0jjR15kpOY8tmfsamn/3WESUT94pn6T05/v6gD2aOw3+5Gn4yrJVTwx+WWNLj2h7nCYivA8AN3pA6azKUjMVRxHdmNsN2hv/cx7TVz6VEO6C7V7fzdijJf/+dmiC1NP3c2Z21/PHx0fpND6J6NmpxHfLCKHw31YcP/X1n0R0s1qyiePmeDUiol/6eqNXInrT39PM9yb+m77f5O+irzX5+4zMf2r5iIj+6LRC1/+w4Lrp/Lvd65uO49XKt3LKY8r07thq+7Ea9pohDsKCNgQQIQggQgARggAiBBAhCCBCABGCACJUhf4Cg5NdVM8xw30AAAAASUVORK5CYII=" alt="NOVA Construcciones"><span class="brand-scao">SCAO</span></div></header><main>
 <nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="wizard">Carga guiada</button><button class="tab" data-tab="historial">Historial</button><button class="tab" data-tab="reportes">Reportes</button><button class="tab" data-tab="config">Configuración</button></nav>
 <section id="wizard" class="panel active">
@@ -199,6 +207,14 @@ body.loading{overflow:hidden}
    <label class="button light" for="scaoPhotoFiles">Adjuntar fotos</label><input type="file" id="scaoPhotoFiles" accept="image/*" multiple hidden></div>
    <div id="scaoPhotoGrid" class="scao-photo-grid" aria-live="polite"></div>
    <p id="scaoPhotoState" class="hint" role="status">0 de 3 fotos seleccionadas.</p></div>
+   <div class="scao-photo-panel"><h3>Boleta de combustible</h3><p class="muted">Opcional · 1 fotografía de la boleta. Se adjunta al correo con el nombre «Boleta de combustible».</p>
+   <div class="scao-photo-actions"><label class="button light" for="scaoCombustibleCamera">Sacar foto</label><input id="scaoCombustibleCamera" type="file" accept="image/*" capture="environment" hidden>
+   <label class="button light" for="scaoCombustibleFiles">Adjuntar boleta</label><input id="scaoCombustibleFiles" type="file" accept="image/*" hidden></div>
+   <div id="scaoCombustibleGrid" class="scao-photo-grid"></div><p id="scaoCombustibleState" class="hint">Sin boleta adjunta.</p></div>
+   <div class="scao-photo-panel"><h3>Certificado médico</h3><p class="muted">Opcional · 1 fotografía del certificado. Documento sensible: acceso restringido en Supabase y envío al destinatario del reporte SCAO.</p>
+   <div class="scao-photo-actions"><label class="button light" for="scaoCertificadoCamera">Sacar foto</label><input id="scaoCertificadoCamera" type="file" accept="image/*" capture="environment" hidden>
+   <label class="button light" for="scaoCertificadoFiles">Adjuntar certificado</label><input id="scaoCertificadoFiles" type="file" accept="image/*" hidden></div>
+   <div id="scaoCertificadoGrid" class="scao-photo-grid"></div><p id="scaoCertificadoState" class="hint">Sin certificado adjunto.</p></div>
    <div class="notice" id="wServerNotice"></div></div>
   <div id="wError" role="alert" class="status error hidden"></div><div id="wResult" role="status" class="status hidden"></div>
   <div class="w-nav"><button class="button light hidden" type="button" id="wBack">Anterior</button><button class="button" type="button" id="wNext">Continuar</button><button class="button hidden" type="button" id="wFinish">Completar carga</button></div>
@@ -294,6 +310,7 @@ function renderCloudStatus(){
   const fotos=(Array.isArray(j.registros)?j.registros:[]).flatMap(r=>Array.isArray(r.fotos)?r.fotos:[]);
   if(fotos.length){const wrap=elt('div','','record-actions');wrap.append(elt('strong','Fotografías de la jornada: '+fotos.length));
    fotos.forEach((foto,i)=>{const btn=elt('button','Ver foto '+(i+1),'smallbtn');btn.type='button';btn.onclick=()=>scaoPhotoOpen(foto);wrap.append(btn)});box.append(wrap)}
+  const docs=(Array.isArray(j.registros)?j.registros:[]).flatMap(r=>Array.isArray(r.adjuntos)?r.adjuntos:[]);if(docs.length){const wrap=elt('div','','record-actions');wrap.append(elt('strong','Documentos adjuntos:'));docs.forEach(doc=>{const btn=elt('button','Ver '+(doc.nombre||'documento'),'smallbtn');btn.type='button';btn.onclick=()=>scaoPhotoOpen(doc);wrap.append(btn)});box.append(wrap)}
   if(j.ultimo_error){const warning=elt('p','Incidencia: '+j.ultimo_error,'status error');box.append(warning);}
   if(scaoAdmin){
     const controls=elt('div','','record-actions');
@@ -451,7 +468,7 @@ async function supaEnsureAuth(){if(!supaSession)throw Error('Iniciá sesión en 
 async function supaLogin(){try{const {url,key}=supaConfig(),email=$('supaEmail').value.trim(),password=$('supaPassword').value;if(!email||!password)throw Error('Completá correo y contraseña.');const resp=await fetch(url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email,password}),cache:'no-store'});const data=await resp.json();if(!resp.ok)throw Error(data.msg||data.error_description||data.message||'Credenciales incorrectas');saveSession(data);$('supaPassword').value='';if($('authGatePassword'))$('authGatePassword').value='';supaStatus('Sesión iniciada. Ya podés sincronizar jornadas con Supabase.','ok');authGateOpenApp();scaoCheckAdmin();refreshCloudHistory({silent:true})}catch(e){supaStatus('No se pudo iniciar sesión: '+e.message,'error')}}
 function supaLogout(){scaoAdmin=false;cloudJornadas.clear();cloudLastSync=null;renderCloudStatus();supaSession=null;sessionStorage.removeItem(SESSION_KEY);supaStatus('Sesión cerrada. Registros locales conservados.');authGateShow('Sesión cerrada. Ingresá nuevamente para continuar.');}
 async function supaTest(){try{await supaEnsureAuth();const result=await supaFetch('/rest/v1/scao_jornadas?select=id&limit=1');supaStatus('Conexión correcta: usuario autenticado y lectura de jornadas autorizada.','ok')}catch(e){supaStatus('Prueba sin confirmar: '+e.message,'error')}}
-function supaBatchPayload(batch){const first=batch[0];return {id:first.batchId,user_id:undefined,fecha:first.fecha,responsable:first.responsable,registros:batch.map(r=>({id:r.id,fecha:r.fecha,responsable:r.responsable,operario:r.operario,obra:r.obra,tarea:r.tarea,tareas:r.tareas||[r.tarea],descripcion:r.descripcion||'',inicio:r.inicio,fin:r.fin,descanso:r.descanso||0,horas:r.horas,extras:r.extras,autoriza_horas_extra:r.autoriza_horas_extra||'',observaciones:r.observaciones,asistencia:r.asistencia||'presente',revision:r.revision||1,...(r.camion?{camion:r.camion}:{}),...(Array.isArray(r.fotos)&&r.fotos.length?{fotos:r.fotos}:{})})),estado:'pendiente'};}
+function supaBatchPayload(batch){const first=batch[0];return {id:first.batchId,user_id:undefined,fecha:first.fecha,responsable:first.responsable,registros:batch.map(r=>({id:r.id,fecha:r.fecha,responsable:r.responsable,operario:r.operario,obra:r.obra,tarea:r.tarea,tareas:r.tareas||[r.tarea],descripcion:r.descripcion||'',inicio:r.inicio,fin:r.fin,descanso:r.descanso||0,horas:r.horas,extras:r.extras,autoriza_horas_extra:r.autoriza_horas_extra||'',observaciones:r.observaciones,asistencia:r.asistencia||'presente',revision:r.revision||1,...(r.camion?{camion:r.camion}:{}),...(Array.isArray(r.fotos)&&r.fotos.length?{fotos:r.fotos}:{}),...(Array.isArray(r.adjuntos)&&r.adjuntos.length?{adjuntos:r.adjuntos}:{})})),estado:'pendiente'};}
 async function checkDayExisting(day){
  const local=records.filter(r=>r.fecha===day);
  if(local.length)return {where:'dispositivo',count:local.length};
@@ -642,6 +659,20 @@ function truckData(){truckCapture();return {disponibilidad_referencia:truckCapac
 /* Las fotos permanecen solamente en memoria hasta ser subidas a Storage. */
 const SCAO_PHOTO_BUCKET='scao-jornadas-fotos';
 let scaoPhotos=[];
+const scaoDocs={combustible:null,certificado:null};
+function scaoDocsClear(){for(const key of Object.keys(scaoDocs)){if(scaoDocs[key])URL.revokeObjectURL(scaoDocs[key].preview);scaoDocs[key]=null;}scaoDocsDraw();}
+function scaoDocsDraw(){for(const [key,p] of Object.entries(scaoDocs)){
+ const id=key==='combustible'?'scaoCombustible':'scaoCertificado',grid=$(id+'Grid');if(!grid)continue;
+ grid.replaceChildren();const label=key==='combustible'?'Boleta de combustible':'Certificado médico';
+ if(p){const tile=elt('div','','scao-photo-tile');const img=document.createElement('img');img.src=p.preview;img.alt=label;tile.append(img);
+ const btn=elt('button','Quitar','');btn.type='button';btn.onclick=()=>{URL.revokeObjectURL(p.preview);scaoDocs[key]=null;scaoDocsDraw()};tile.append(btn,elt('small',p.file.name||label));grid.append(tile)}
+ $(id+'State').textContent=p?label+' seleccionada. Se adjuntará al reporte.':'Sin '+(key==='combustible'?'boleta':'certificado')+' adjunto.';
+}}
+function scaoDocsChoose(key,e){const file=e.target.files?.[0];e.target.value='';if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Se debe adjuntar una fotografía o imagen del documento.');return}
+ if(file.size>20*1024*1024){alert('La imagen supera 20 MB. Elegí una más pequeña.');return}
+ if(scaoDocs[key])URL.revokeObjectURL(scaoDocs[key].preview);scaoDocs[key]={file,preview:URL.createObjectURL(file)};scaoDocsDraw();
+}
 function scaoPhotosClear(){for(const p of scaoPhotos)URL.revokeObjectURL(p.preview);scaoPhotos=[];scaoPhotosDraw();}
 function scaoPhotosDraw(){
  const root=$('scaoPhotoGrid');if(!root)return;root.replaceChildren();
@@ -673,24 +704,24 @@ async function scaoPhotoCompress(file){
  }finally{bitmap.close();}
 }
 async function scaoPhotoUpload(batchId){
- if(!scaoPhotos.length)return [];
- if(!navigator.onLine||!supaSession)throw Error('Para guardar fotografías, ingresá a Supabase con conexión a Internet. Las fotos no se guardan en el dispositivo.');
- await supaEnsureAuth();
- const {url,key}=supaConfig();const user=await supaFetch('/auth/v1/user');if(!user?.id)throw Error('Supabase no confirmó el usuario para guardar las fotos.');
- const uploaded=[];
- try{
-  for(let i=0;i<scaoPhotos.length;i++){
-   const blob=await scaoPhotoCompress(scaoPhotos[i].file),path=user.id+'/'+batchId+'/foto_'+(i+1)+'.jpg';
-   const res=await fetch(url+'/storage/v1/object/'+SCAO_PHOTO_BUCKET+'/'+path,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+supaSession.access_token,'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});
-   if(!res.ok){const raw=await res.text();throw Error('Storage rechazó la fotografía '+(i+1)+' (HTTP '+res.status+'): '+raw.slice(0,160));}
-   uploaded.push({bucket:SCAO_PHOTO_BUCKET,path,nombre:'Foto '+(i+1),bytes:blob.size});
-  }
-  return uploaded;
- }catch(e){
-  // Si falla alguna subida, se intenta retirar lo ya subido para evitar archivos huérfanos.
-  for(const photo of uploaded){try{await fetch(url+'/storage/v1/object/'+photo.bucket+'/'+photo.path,{method:'DELETE',headers:{apikey:key,Authorization:'Bearer '+supaSession.access_token}})}catch{}}
-  throw e;
+ const docs=Object.entries(scaoDocs).filter(([,p])=>!!p);
+ if(!scaoPhotos.length&&!docs.length)return {fotos:[],adjuntos:[]};
+ if(!navigator.onLine||!supaSession)throw Error('Para guardar fotos y documentos, iniciá sesión en Supabase con conexión a Internet. No se guardan permanentemente en el dispositivo.');
+ await supaEnsureAuth();const {url,key}=supaConfig();const user=await supaFetch('/auth/v1/user');
+ if(!user?.id)throw Error('Supabase no confirmó el usuario.');
+ const uploaded=[],fotos=[],adjuntos=[];
+ async function subir(file,fileName,nombre,destino){
+  const blob=await scaoPhotoCompress(file),path=user.id+'/'+batchId+'/'+fileName;
+  const res=await fetch(url+'/storage/v1/object/'+SCAO_PHOTO_BUCKET+'/'+path,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+supaSession.access_token,'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});
+  if(!res.ok){const raw=await res.text();throw Error('Storage rechazó '+nombre+' (HTTP '+res.status+'): '+raw.slice(0,160));}
+  const ref={bucket:SCAO_PHOTO_BUCKET,path,nombre,bytes:blob.size};uploaded.push(ref);destino.push(ref);
  }
+ try{
+  for(let i=0;i<scaoPhotos.length;i++)await subir(scaoPhotos[i].file,'foto_'+(i+1)+'.jpg','Foto '+(i+1),fotos);
+  if(scaoDocs.combustible)await subir(scaoDocs.combustible.file,'boleta_combustible.jpg','Boleta de combustible',adjuntos);
+  if(scaoDocs.certificado)await subir(scaoDocs.certificado.file,'certificado_medico.jpg','Certificado médico',adjuntos);
+  return {fotos,adjuntos};
+ }catch(e){for(const f of uploaded){try{await fetch(url+'/storage/v1/object/'+f.bucket+'/'+f.path,{method:'DELETE',headers:{apikey:key,Authorization:'Bearer '+supaSession.access_token}})}catch{}}throw e}
 }
 async function scaoPhotoOpen(photo){
  try{await supaEnsureAuth();const bucket=photo?.bucket||SCAO_PHOTO_BUCKET,path=photo?.path;
@@ -709,11 +740,11 @@ function wReview(){
  const cam=truckData();text+=`<h3>Camión SCAO</h3><div class="w-summary"><span>Horas del camión</span><b>${fmt(cam.total_horas)} h</b></div>`;
  for(const t of cam.distribucion)text+=`<div class="w-review-item"><strong>${wEscape(t.obra)}</strong> · ${fmt(t.horas)} h camión</div>`;
  for(const r of abs)text+=`<div class="w-review-item"><strong>Ausente: ${wEscape(r.operario)}</strong>${wEscape(r.motivo)}</div>`;
- $('wReview').innerHTML=text;scaoPhotosDraw();$('wServerNotice').textContent=supaSession?'Al completar, se guarda localmente y se envía una sola jornada consolidada a Supabase. n8n la importará después.':'La jornada se guarda localmente. Para enviarla a Supabase, configurá el proyecto e iniciá sesión en Configuración.';
+ $('wReview').innerHTML=text;scaoPhotosDraw();scaoDocsDraw();$('wServerNotice').textContent=supaSession?'Al completar, se guarda localmente y se envía una sola jornada consolidada a Supabase. n8n la importará después.':'La jornada se guarda localmente. Para enviarla a Supabase, configurá el proyecto e iniciá sesión en Configuración.';
 }
 
 function wShow(step){wStep=step;for(let i=1;i<=6;i++)$('wStep'+i).classList.toggle('hidden',i!==step);$('wStepTag').textContent='CAPÍTULO '+step+' DE 6';$('wBar').style.width=step*(100/6)+'%';$('wHeading').textContent=wLabels[step-1][0];$('wHelp').textContent=wLabels[step-1][1];$('wBack').classList.toggle('hidden',step===1);$('wNext').classList.toggle('hidden',step===6);$('wFinish').classList.toggle('hidden',step!==6);$('wResult').classList.add('hidden');$('wError').classList.add('hidden');if(step===2)wDrawWorkers();if(step===3)wDrawExtras();if(step===4)wDrawAbsent();if(step===5)truckSetup();if(step===6)wReview()}
-function wReset(){scaoPhotosClear();wExtraAutorizante='';wRows=[wNewRow()];wAbsent=[wNewAbsence()];truckRows=[];truckDate="";truckCountLast=null;truckAutoInitialized=false;$('truckCount').value='2';$('wDate').value=dateLocal();$('wManager').value='Andrés Almeida';document.querySelector('input[name="wAbsence"][value="no"]').checked=true;$('wToday').textContent='Fecha sugerida: hoy · '+new Date().toLocaleDateString('es-UY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});wShow(1)}
+function wReset(){scaoPhotosClear();scaoDocsClear();wExtraAutorizante='';wRows=[wNewRow()];wAbsent=[wNewAbsence()];truckRows=[];truckDate="";truckCountLast=null;truckAutoInitialized=false;$('truckCount').value='2';$('wDate').value=dateLocal();$('wManager').value='Andrés Almeida';document.querySelector('input[name="wAbsence"][value="no"]').checked=true;$('wToday').textContent='Fecha sugerida: hoy · '+new Date().toLocaleDateString('es-UY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});wShow(1)}
 async function wFinish(){if(wIsBusy)return;for(let i=1;i<6;i++)if(!wValidate(i)){wShow(i);wError('Revisá los datos de este capítulo antes de completar la jornada.');return}wReview();const day=$('wDate').value,manager=$('wManager').value.trim(),parts=wParts(),absYes=document.querySelector('input[name="wAbsence"]:checked')?.value==='si';const absent=absYes?wAbsent:[];const batchId=crypto.randomUUID(),now=new Date().toISOString();const work=wRows.map(r=>({id:crypto.randomUUID(),batchId,fecha:day,responsable:manager,operario:r.operario,obra:r.obra,tarea:r.tareas[0],tareas:[...r.tareas],descripcion:r.tareas.join(' | '),inicio:r.inicio,fin:r.fin,descanso:parts.get(r.key).descanso,horas:Number(parts.get(r.key).horas.toFixed(4)),extras:Number(parts.get(r.key).extras.toFixed(4)),autoriza_horas_extra:parts.get(r.key).extras>0?wExtraAutorizante:'',observaciones:wTaskObservations(r),asistencia:'presente',createdAt:now,updatedAt:now,revision:1,sync:'pending',serverId:null}));const absRecords=absent.map(r=>({id:crypto.randomUUID(),batchId,fecha:day,responsable:manager,operario:r.operario,obra:'—',tarea:'Inasistencia',descripcion:r.motivo,inicio:'',fin:'',descanso:0,horas:0,extras:0,observaciones:'Inasistencia: '+r.motivo,asistencia:'ausente',createdAt:now,updatedAt:now,revision:1,sync:'pending',serverId:null}));const all=[...work,...absRecords];if(all.length)all[0].camion=truckData();// Regla SCAO: una sola jornada consolidada por fecha para toda la cuadrilla.
  const existingLocal=records.filter(r=>r.fecha===day);
  if(existingLocal.length){wError('La jornada del '+day+' ya fue cargada en este dispositivo. Consultala en Historial; no se permite registrar otra con la misma fecha.');return;}
@@ -726,14 +757,14 @@ async function wFinish(){if(wIsBusy)return;for(let i=1;i<6;i++)if(!wValidate(i))
  }finally{wIsBusy=false;$('wFinish').disabled=false;}
  wIsBusy=true;$('wFinish').disabled=true;
  let saved=0;try{
-  if(scaoPhotos.length){
-   $('wServerNotice').textContent='Subiendo fotografías a Supabase Storage... No cierres esta pantalla.';
-   const fotos=await scaoPhotoUpload(batchId);if(fotos.length)all[0].fotos=fotos;
-   $('wServerNotice').textContent='Fotografías subidas: '+fotos.length+' de '+scaoPhotos.length+'. Guardando jornada...';
+  if(scaoPhotos.length||scaoDocs.combustible||scaoDocs.certificado){
+   $('wServerNotice').textContent='Subiendo fotos y documentos privados a Supabase Storage... No cierres esta pantalla.';
+   const {fotos,adjuntos}=await scaoPhotoUpload(batchId);if(fotos.length)all[0].fotos=fotos;if(adjuntos.length)all[0].adjuntos=adjuntos;
+   $('wServerNotice').textContent='Archivos subidos: '+(fotos.length+adjuntos.length)+'. Guardando jornada...';
   }
-  for(const r of all){await put(r);saved++}records=await getAll();settings.responsable=manager;writeSettings();render();wSavedBatch=batchId;const result=$('wResult');result.className='status ok';result.textContent='Jornada guardada y verificada localmente: '+saved+' registros. Pendiente de confirmación del servidor NOVA.';result.classList.remove('hidden');if(supaSession){try{const sent=await sendBatch(batchId);result.className='status ok';result.textContent='Jornada completa guardada localmente y confirmada en Supabase: '+saved+' registros. Pendiente de importación por n8n.'}catch(e){result.className='status error';result.textContent='Guardado local verificado. La nube NO confirmó la jornada: '+e.message+'. Usá Historial → Sincronizar pendientes, sin volver a cargarla.'}}scaoPhotosClear();$('wFinish').textContent='Nueva jornada';$('wFinish').onclick=()=>{wFinishButtonReset()}}catch(e){const result=$('wResult');result.className='status error';result.textContent='No se completó la carga. Se verificaron '+saved+' de '+all.length+' registros locales. Revisá Historial antes de reintentar: '+e.message;result.classList.remove('hidden')}finally{wIsBusy=false;$('wFinish').disabled=false}}
+  for(const r of all){await put(r);saved++}records=await getAll();settings.responsable=manager;writeSettings();render();wSavedBatch=batchId;const result=$('wResult');result.className='status ok';result.textContent='Jornada guardada y verificada localmente: '+saved+' registros. Pendiente de confirmación del servidor NOVA.';result.classList.remove('hidden');if(supaSession){try{const sent=await sendBatch(batchId);result.className='status ok';result.textContent='Jornada completa guardada localmente y confirmada en Supabase: '+saved+' registros. Pendiente de importación por n8n.'}catch(e){result.className='status error';result.textContent='Guardado local verificado. La nube NO confirmó la jornada: '+e.message+'. Usá Historial → Sincronizar pendientes, sin volver a cargarla.'}}scaoPhotosClear();scaoDocsClear();$('wFinish').textContent='Nueva jornada';$('wFinish').onclick=()=>{wFinishButtonReset()}}catch(e){const result=$('wResult');result.className='status error';result.textContent='No se completó la carga. Se verificaron '+saved+' de '+all.length+' registros locales. Revisá Historial antes de reintentar: '+e.message;result.classList.remove('hidden')}finally{wIsBusy=false;$('wFinish').disabled=false}}
 function wFinishButtonReset(){$('wFinish').textContent='Completar carga';$('wFinish').onclick=wFinish;wReset()}
-function wInit(){wReset();$('scaoPhotoCamera').addEventListener('change',scaoPhotosChoose);$('scaoPhotoFiles').addEventListener('change',scaoPhotosChoose);$('wNext').onclick=()=>{if(!wValidate(wStep))return;wShow(Math.min(6,wStep+1))};$('wBack').onclick=()=>{wCapture();wShow(Math.max(1,wStep-1))};$('wAddWorker').onclick=()=>{wCapture();wRows.push(wNewRow());wDrawWorkers()};$('wAddAbsent').onclick=()=>{wCapture();wAbsent.push(wNewAbsence());wDrawAbsent()};document.querySelectorAll('input[name="wAbsence"]').forEach(e=>e.onchange=()=>{wCapture();wDrawAbsent()});$('truckCount').addEventListener('change',()=>truckSetup(true));$('wFinish').onclick=wFinish}
+function wInit(){wReset();$('scaoPhotoCamera').addEventListener('change',scaoPhotosChoose);$('scaoPhotoFiles').addEventListener('change',scaoPhotosChoose);for(const [key,id] of [['combustible','scaoCombustible'],['certificado','scaoCertificado']]){for(const suffix of ['Camera','Files'])$(id+suffix).addEventListener('change',e=>scaoDocsChoose(key,e));}$('wNext').onclick=()=>{if(!wValidate(wStep))return;wShow(Math.min(6,wStep+1))};$('wBack').onclick=()=>{wCapture();wShow(Math.max(1,wStep-1))};$('wAddWorker').onclick=()=>{wCapture();wRows.push(wNewRow());wDrawWorkers()};$('wAddAbsent').onclick=()=>{wCapture();wAbsent.push(wNewAbsence());wDrawAbsent()};document.querySelectorAll('input[name="wAbsence"]').forEach(e=>e.onchange=()=>{wCapture();wDrawAbsent()});$('truckCount').addEventListener('change',()=>truckSetup(true));$('wFinish').onclick=wFinish}
 
 init();
 if('serviceWorker' in navigator && location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
