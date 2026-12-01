@@ -1,0 +1,7 @@
+NOVA SCAO v3.8.4 — Ícono y pantalla de arranque de la PWA
+
+1. Subir TODOS los archivos al repositorio Nicolasbueno31/SCAO-cuadrilla, en la raíz.
+2. Verificar que manifest.webmanifest y sw.js queden actualizados, así como los nuevos íconos.
+3. Android puede mantener la pantalla de arranque de una instalación anterior; desinstalar el acceso directo PWA y volver a instalar desde Chrome una vez publicados los cambios.
+4. El sistema Android puede seguir mostrando el nombre breve «NOVA» debajo del ícono en su pantalla de arranque: eso depende del sistema operativo; ya no mostrará «NOVA SCAO - Servicio Centralizado de Apoyo a Obras».
+5. Este paquete solo cambia nombre/íconos de PWA y referencias en el HTML, no registros, Supabase, n8n ni Excel.

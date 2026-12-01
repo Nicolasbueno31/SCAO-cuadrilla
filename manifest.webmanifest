@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "NOVA SCAO - Servicio Centralizado de Apoyo a Obras",
-  "short_name": "NOVA SCAO",
-  "description": "Registro diario de la cuadrilla SCAO de NOVA Construcciones.",
+  "name": "NOVA",
+  "short_name": "NOVA",
+  "description": "NOVA Construcciones — SCAO, registro de cuadrilla",
   "lang": "es-UY",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#b91c1c",
-  "theme_color": "#b91c1c",
+  "background_color": "#d8001b",
+  "theme_color": "#d8001b",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -21,6 +21,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
